@@ -38,15 +38,28 @@ The exact published source archive and resolved transitive package contents for 
 
 ## 2. `eth-chainlist`
 
-### VERIFIED
+### VERIFIED — dependency and runtime use
 
-The Extension's `package.json` declares `eth-chainlist: ^0.0.795` as a production dependency, and the lockfile resolves the dependency to `0.0.795`.
+The Extension recovery branch declares `@metamask/client-utils: ^2.0.2` and `eth-chainlist: ^0.0.795`; the lockfile resolves them to `2.0.2` and `0.0.795`. The exact `@metamask/client-utils@2.0.2` source declares `eth-chainlist: ^0.0.795` and imports `getChainById` in `packages/client-utils/src/mappers/helpers/caip.ts`.
 
-### OPEN GAP
+The helper `getNativeAsset` uses the chain record's `nativeCurrency.symbol`, `nativeCurrency.decimals`, and `slip44` to construct CAIP native-asset metadata. The same package's `mapLocalTransaction` and fee helpers call `resolveNativeAssetId` / `getNativeAsset`. Extension's `ui/selectors/activity.ts` imports `mapLocalTransaction` and `mapKeyringTransaction` from `@metamask/client-utils`, and invokes `mapLocalTransaction` in its local-activity mapping paths.
 
-A targeted source-code search did not establish a direct import or call site for `eth-chainlist`. A failed or empty code-search result is not proof that the package is unused. Its runtime/build/test use must be located before proposing removal, replacement, or wiring it to `Ramyromel/chains`.
+The Extension's LavaMoat policy also grants `@metamask/client-utils` access to `eth-chainlist`. Therefore, the package is not unused: it is consumed transitively by client-utils for native-asset metadata and activity/fee mapping. No direct import from Extension source was found; that distinction does not negate the transitive runtime use.
 
-The current safe-chain picker path previously inspected obtains chain data from `https://chainid.network/chains.json` through its cache/validation hook. That is a distinct, directly observed source path; it does not prove that the picker consumes the `eth-chainlist` package or the user's `chains` fork.
+### VERIFIED — not the Chainlist UI data source
+
+The Extension's Chainlist picker uses `CHAIN_SPEC_URL = https://chainid.network/chains.json` through `useSafeChains` and its cache/validation path. Selecting a chain fills the network-add form; it does not call `eth-chainlist` to render the picker. These are separate data paths:
+
+- Chainlist UI: live `chainid.network/chains.json` feed, filtered and passed into the add-network form.
+- client-utils: the installed `eth-chainlist` snapshot, queried by chain ID for native-asset metadata.
+
+### SECURITY OPEN GAP — pinned npm artifact
+
+PkgRadar currently reports `eth-chainlist@0.0.795` as high risk with one `Js Ddns C2` finding, while it reports later `0.0.892` and `0.0.901` releases as low risk. The report says the exact matched indicators are not publicly shown. The inspected GitHub source for the .795 release has a simple static lookup module and a maintainer update script that downloads `chainid.network/chains.json`; two DDNS hostnames occur in AMA explorer metadata. This does not establish why PkgRadar flagged the release.
+
+The published npm tarball for .795 was not independently inspected in this trace. Repository source is not proof that the published artifact is identical. Treat the high-risk finding as unresolved, not as confirmed malware or as a false positive. Do not run an install/build that fetches this pinned artifact until its exact published contents and integrity are reviewed.
+
+The old `client-utils@2.0.2` range `^0.0.795` does not admit .892 or .901 under semver. Current upstream Extension has moved to `@metamask/client-utils@3.6.0`, whose dependency range is `eth-chainlist: ^0.0.892`; its lockfile also still contains a separate direct root `eth-chainlist@0.0.795` resolution. That version split is a dependency-hygiene/security gap to investigate, not a reason to change this recovery branch blindly.
 
 ## 3. Wagmi historical contribution
 
@@ -75,7 +88,7 @@ This particular parent commit is a container-base-image maintenance change. It i
 | `@metamask/foundryup` | Installs configured Anvil binary for local development | Keep as a tooling dependency pending exact source/binary provenance check |
 | `@viem/anvil` | TypeScript wrapper around Anvil | Tooling dependency; not the binary |
 | `Ramyromel/foundry` | Fork with coordinated snapshot marker | No direct Extension dependency proven |
-| `eth-chainlist` | Declared production dependency, exact call site unresolved | Keep; locate usage before any change |
+| `eth-chainlist` | Transitive runtime metadata source used by `@metamask/client-utils`; .795 has an unresolved high-risk scanner finding | Preserve required API behavior, but do not install pinned .795 until npm artifact review; no removal/update made |
 | `Ramyromel/chains` | Chain registry fork | No direct consumption by the current safe-chain picker proven |
 | `Ramyromel/wagmi#23` | Merged docs-only contribution | Historical contribution, not an Extension code port |
 | `Ramyromel/bsc` snapshot parent | Alpine image security maintenance | Not an Extension runtime integration |
@@ -83,7 +96,7 @@ This particular parent commit is a container-base-image maintenance change. It i
 ## 6. Next evidence tasks
 
 1. Obtain and inspect the exact published `@metamask/foundryup@1.0.1` package source and compare its installer behavior with the Extension's checksums/configuration.
-2. Locate the actual `eth-chainlist` import/call site using a complete repository search (including generated/config/test paths).
+2. Inspect the exact published npm tarball and integrity for `eth-chainlist@0.0.795`; resolve the PkgRadar finding before any install or dependency update.
 3. Inspect pre-snapshot commits in `Ramyromel/wagmi` and `Ramyromel/bsc` separately from the empty snapshot markers.
 4. Trace the exact `@metamask/selected-network-controller@26.1.4` source before designing any network-selection change.
 
