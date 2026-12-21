@@ -82,6 +82,52 @@ describe('metaRPCClientFactory', () => {
     },
   );
 
+  it.each([
+    ['null', null],
+    ['undefined', undefined],
+    ['a string', 'boom'],
+    ['a number', 1],
+  ])(
+    'rejects a pending request and removes it from the queue when error is %s',
+    async (_label, badError) => {
+      const streamTest = createThoughStream();
+      const metaRPCClient = metaRPCClientFactory(streamTest);
+
+      const requestPromise = metaRPCClient.foo('bar');
+      const [requestId] = [...metaRPCClient.requests.keys()];
+
+      streamTest.write({ jsonrpc: '2.0', id: requestId, error: badError });
+
+      await expect(requestPromise).rejects.toThrow(
+        'Background returned an error with an empty message',
+      );
+      expect(metaRPCClient.requests.has(requestId)).toBe(false);
+    },
+  );
+
+  it.each([
+    ['not an integer', 'abc'],
+    ['missing', undefined],
+  ])(
+    'rejects with the original message when error.code is %s',
+    async (_label, badCode) => {
+      const streamTest = createThoughStream();
+      const metaRPCClient = metaRPCClientFactory(streamTest);
+
+      const requestPromise = metaRPCClient.foo('bar');
+      const [requestId] = [...metaRPCClient.requests.keys()];
+
+      streamTest.write({
+        jsonrpc: '2.0',
+        id: requestId,
+        error: { code: badCode, message: 'original message' },
+      });
+
+      await expect(requestPromise).rejects.toThrow('original message');
+      expect(metaRPCClient.requests.has(requestId)).toBe(false);
+    },
+  );
+
   it('should be able to make an rpc request/response with the method and params with multiple instances of metaRPCClientFactory and the same connectionStream', async () => {
     const streamTest = createThoughStream();
     const metaRPCClient = metaRPCClientFactory(streamTest);
