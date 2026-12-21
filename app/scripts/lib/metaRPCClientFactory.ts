@@ -267,11 +267,29 @@ export class MetaRPCClient<Api extends FunctionRegistry<Api>> {
     const request = requests.get(id);
 
     if (isError(response)) {
-      const { error } = response;
+      // The `error` member itself may be malformed (e.g. `null`), in which case
+      // destructuring it directly would throw and leave the request pending.
+      const error: Partial<JsonRpcFailure['error']> = isObject(response.error)
+        ? response.error
+        : {};
       const { code, message, data, stack } = error;
-      const e = new JsonRpcError(code, message, data);
-      // preserve the stack
-      e.stack = stack;
+      // A malformed error message must not interrupt response handling:
+      // otherwise the pending request remains in the map and its Promise never settles.
+      const safeMessage =
+        typeof message === 'string' && message.length > 0
+          ? message
+          : 'Background returned an error with an empty message';
+      let e: Error;
+      try {
+        e = new JsonRpcError(code as number, safeMessage, data);
+      } catch {
+        // Keep the response path recoverable even when the error code is malformed.
+        e = new Error(safeMessage);
+      }
+      // Only preserve a stack value that is actually a string.
+      if (typeof stack === 'string') {
+        e.stack = stack;
+      }
       if (request) {
         requests.delete(id);
         request.reject(e);
