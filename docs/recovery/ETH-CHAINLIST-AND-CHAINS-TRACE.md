@@ -95,12 +95,12 @@ For these samples, the fields consumed by `getNativeAsset` match. Polygon and Ba
 - Snapshot branch: `sulai-v4-snapshot-20260202`.
 - Marker commit: `902986c71137d1ba1222ad1cfe988024b69db7cb`.
 - Message: `snapshot(v4): safe archive state`.
-- Parent: `57bf01d0352cd05f8b8f40a2f632456ad4f84b` (upstream chain-registry commit dated 2026-02-01 in the earlier parent-provenance trace).
+- Parent: `57bf01d0352cd05f8b8f40a2f632456adac4f84b` (upstream chain-registry commit dated 2026-02-01 in the earlier parent-provenance trace).
 - The marker commit has no file changes relative to its parent.
 
 ### 4.2 Branch comparisons
 
-- `Ramyromel/chains:master` compared with `sulai-v4-snapshot-20260202`: snapshot is 1 commit ahead and 430 behind; merge base `57bf01d0352cd05f8b8f40a2f632456ad4f84b`.
+- `Ramyromel/chains:master` compared with `sulai-v4-snapshot-20260202`: snapshot is 1 commit ahead and 430 behind; merge base `57bf01d0352cd05f8b8f40a2f632456adac4f84b`.
 - `Ramyromel/chains:master` compared with `ethereum-lists/chains:master`: fork is 0 commits ahead and 378 behind; merge base `4fcb7728ebcd0b9d644aca4b92c34db9db7cb02e`.
 
 The snapshot branch is an archival pointer to an upstream data state. The fork's master does not contain unique commits ahead of upstream at the comparison point.
@@ -146,3 +146,14 @@ The inspected GitHub source for .795 has a static lookup entry point and a maint
 ## 8. Execution boundary
 
 No application code, dependency manifest, lockfile, or workflow was changed. No package installation, build, or tests were run. This phase produced documentation and evidence only.
+
+## 9. Follow-up: published npm artifact inspected (2026-12-21)
+
+This section updates the **OPEN GAP** in section 5 and next evidence task 1 in section 7. The tarball was downloaded with `npm pack` and inspected statically; nothing in it was executed.
+
+- **VERIFIED:** the tarball's SHA-512 matches the registry `dist.integrity` (`sha512-iIpZ7Tlt5dgTzYFnF71n4SxwShvOpf4fjNZtIAwismz0/BnweRsQQTVGJM3R4ecd0X2422DoB1Cm9JU6QFG8mw==`).
+- **VERIFIED:** it has six files. `index.js` contains lookup functions over `./data/chain`; an AST walk of `data/chain.js` found only literals, arrays, objects and the export (no calls or functions).
+- **VERIFIED:** `package.json` declares no `preinstall`, `install` or `postinstall` script.
+- **DERIVED:** the artifact contains no reverse-shell or remote-command code, so the PkgRadar rating is most likely a false positive. The install hold in section 5 can be lifted for this artifact.
+- **UNVERIFIED:** the safety of the RPC and explorer URLs listed in the data; the Yarn lockfile checksum was not independently recomputed; the PkgRadar report was not re-read.
+- **OPEN GAP:** comparison of the published files with the GitHub release source.
