@@ -10,4 +10,5 @@ liberapay: # Replace with a single Liberapay username
 issuehunt: # Replace with a single IssueHunt username
 otechie: # Replace with a single Otechie username
 # Ethereum (MetaMask) wallet of the fork owner; ENS name: elth3lab.eth
-custom: ['https://etherscan.io/address/0x3D1684dd6936834cC2322B7145AcC0FBC7823bfF']
+custom:
+  ['https://etherscan.io/address/0x3D1684dd6936834cC2322B7145AcC0FBC7823bfF']

@@ -33,14 +33,14 @@ GitHub compare result checked on 2026-12-19:
 
 The name `sulai-v4-snapshot-20260202` is a branch name, not a standalone repository. The branch was confirmed in these repositories:
 
-| Repository | Snapshot commit |
-|---|---|
-| `Ramyromel/wagmi` | `7ffd52ea82fc11718e9cf131747e0cd66add78fc` |
-| `Ramyromel/chains` | `902986c71137d1ba1222ad1cfe988024b69db7cb` |
-| `Ramyromel/foundry` | `04dff2586aae5b5a77cb825715ca98e57b26a67c` |
-| `Ramyromel/assets` | `036030bc57c15b4f851abe793c9b3c15c1454383` |
-| `Ramyromel/bsc` | `b5e35a48be98b02df22eeb134b24880ba72db14d` |
-| `Ramyromel/metamask-docs` | `ccc0876063ed3b3f78c75341335c90b3d10339fa` |
+| Repository                      | Snapshot commit                            |
+| ------------------------------- | ------------------------------------------ |
+| `Ramyromel/wagmi`               | `7ffd52ea82fc11718e9cf131747e0cd66add78fc` |
+| `Ramyromel/chains`              | `902986c71137d1ba1222ad1cfe988024b69db7cb` |
+| `Ramyromel/foundry`             | `04dff2586aae5b5a77cb825715ca98e57b26a67c` |
+| `Ramyromel/assets`              | `036030bc57c15b4f851abe793c9b3c15c1454383` |
+| `Ramyromel/bsc`                 | `b5e35a48be98b02df22eeb134b24880ba72db14d` |
+| `Ramyromel/metamask-docs`       | `ccc0876063ed3b3f78c75341335c90b3d10339fa` |
 | `Ramyromel/support-metamask-io` | `f5719fa75a4c58a59938abf4c6cd3566b85d582b` |
 
 For all seven repositories, comparing the snapshot commit to its immediate parent returned one commit ahead and **zero changed files**. The shared commit message is `snapshot(v4): safe archive state`.

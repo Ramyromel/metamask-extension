@@ -7,13 +7,13 @@
 
 The current fork manifest lists these direct dependencies:
 
-| Package | Manifest range | Lockfile resolution | Initial role |
-|---|---:|---:|---|
-| `eth-chainlist` | `^0.0.795` | `0.0.795` | EVM chain metadata package |
-| `viem` | `^2.21.8` | to be traced at import sites | Ethereum client library |
-| `ethers` | `^5.7.0` | to be traced at import sites | Ethereum client library |
-| `@viem/anvil` | `^0.0.10` | `0.0.10` | Anvil process/test tooling |
-| `@metamask/foundryup` | `^1.0.1` | `1.0.1` | MetaMask Foundry installer CLI |
+| Package               | Manifest range |          Lockfile resolution | Initial role                   |
+| --------------------- | -------------: | ---------------------------: | ------------------------------ |
+| `eth-chainlist`       |     `^0.0.795` |                    `0.0.795` | EVM chain metadata package     |
+| `viem`                |      `^2.21.8` | to be traced at import sites | Ethereum client library        |
+| `ethers`              |       `^5.7.0` | to be traced at import sites | Ethereum client library        |
+| `@viem/anvil`         |      `^0.0.10` |                     `0.0.10` | Anvil process/test tooling     |
+| `@metamask/foundryup` |       `^1.0.1` |                      `1.0.1` | MetaMask Foundry installer CLI |
 
 The lockfile records `eth-chainlist` as a package with no runtime dependencies. It records `@metamask/foundryup` with a `mm-foundryup` binary and `@viem/anvil` with process/network helper dependencies.
 

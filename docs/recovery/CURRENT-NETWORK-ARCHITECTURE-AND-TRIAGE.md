@@ -28,6 +28,7 @@ The inspected Core controller implementation has these properties:
 - If a network is removed, the domain mapping falls back to the globally selected network.
 
 This establishes the architectural distinction:
+
 - **Global selection** is a fallback/default used when a domain first receives a mapping.
 - **Per-domain selection** is persisted and can differ across DApps.
 
@@ -42,6 +43,7 @@ The Extension directly depends on:
 The current network UI reads multichain network configuration and the selected multichain network chain ID. The Extension also initializes a separate `MultichainNetworkController`.
 
 This means a new “default network” feature must define its scope precisely:
+
 - default global network for the wallet UI;
 - initial network assigned to a newly permissioned DApp;
 - per-DApp remembered network;
@@ -100,11 +102,11 @@ The branch `salim/add-new-default-networks` exists in the fork, but its branch c
 
 A GitHub API search for PRs authored by `Ramyromel` in `MetaMask/metamask-extension` returned three PRs:
 
-| PR | Title | State | Disposition |
-|---|---|---|---|
-| #28641 | Add default network setting in settings | Closed, not merged | Historical product intent only; implementation is not suitable to restore unchanged. |
-| #28667 | Automate rebase process and handle conflicts | Closed, not merged | Do not restore the old automation unchanged. |
-| #26560 | fix: package.json to reduce vulnerabilities | Closed, not merged | Historical dependency update; re-evaluate current dependency graph instead. |
+| PR     | Title                                        | State              | Disposition                                                                          |
+| ------ | -------------------------------------------- | ------------------ | ------------------------------------------------------------------------------------ |
+| #28641 | Add default network setting in settings      | Closed, not merged | Historical product intent only; implementation is not suitable to restore unchanged. |
+| #28667 | Automate rebase process and handle conflicts | Closed, not merged | Do not restore the old automation unchanged.                                         |
+| #26560 | fix: package.json to reduce vulnerabilities  | Closed, not merged | Historical dependency update; re-evaluate current dependency graph instead.          |
 
 No upstream user-authored commits were returned by the corresponding commit search. This does not rule out work in private repositories, unindexed refs, or other identities; it bounds the currently verified public upstream contribution trail.
 
