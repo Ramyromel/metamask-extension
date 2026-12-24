@@ -77,12 +77,12 @@ The snapshot contains 2,502 per-chain JSON files. The npm package data contains 
 
 Four representative records were compared directly:
 
-| Chain ID | Chain | Snapshot native metadata | Package native metadata | RPC endpoints: snapshot / package |
-|---:|---|---|---|---:|
-| 1 | Ethereum | ETH / 18 / SLIP-44 60 | ETH / 18 / SLIP-44 60 | 18 / 18 |
-| 56 | BNB Smart Chain | BNB / 18 / SLIP-44 714 | BNB / 18 / SLIP-44 714 | 15 / 15 |
-| 137 | Polygon | POL / 18 / SLIP-44 966 | POL / 18 / SLIP-44 966 | 12 / 9 |
-| 8453 | Base | ETH / 18 / no SLIP-44 field | ETH / 18 / no SLIP-44 field | 6 / 8 |
+| Chain ID | Chain           | Snapshot native metadata    | Package native metadata     | RPC endpoints: snapshot / package |
+| -------: | --------------- | --------------------------- | --------------------------- | --------------------------------: |
+|        1 | Ethereum        | ETH / 18 / SLIP-44 60       | ETH / 18 / SLIP-44 60       |                           18 / 18 |
+|       56 | BNB Smart Chain | BNB / 18 / SLIP-44 714      | BNB / 18 / SLIP-44 714      |                           15 / 15 |
+|      137 | Polygon         | POL / 18 / SLIP-44 966      | POL / 18 / SLIP-44 966      |                            12 / 9 |
+|     8453 | Base            | ETH / 18 / no SLIP-44 field | ETH / 18 / no SLIP-44 field |                             6 / 8 |
 
 For these samples, the fields consumed by `getNativeAsset` match. Polygon and Base have different RPC lists, but RPC endpoints are not used by this client-utils native-asset lookup. They matter to the separate Chainlist UI path, which reads the live endpoint.
 
@@ -109,11 +109,11 @@ The snapshot branch is an archival pointer to an upstream data state. The fork's
 
 The repository PR search for author `Ramyromel` returned three PRs:
 
-| PR | Merged | Date merged | Actual change |
-|---|---|---|---|
-| [#1](https://github.com/Ramyromel/chains/pull/1) | Yes | 2024-11-01 | One-line `ajv` devDependency update |
-| [#73](https://github.com/Ramyromel/chains/pull/73) | Yes | 2026-01-31 | One-line `ajv` devDependency update |
-| [#80](https://github.com/Ramyromel/chains/pull/80) | Yes | 2026-03-08 | One-line `ajv` devDependency update |
+| PR                                                 | Merged | Date merged | Actual change                       |
+| -------------------------------------------------- | ------ | ----------- | ----------------------------------- |
+| [#1](https://github.com/Ramyromel/chains/pull/1)   | Yes    | 2024-11-01  | One-line `ajv` devDependency update |
+| [#73](https://github.com/Ramyromel/chains/pull/73) | Yes    | 2026-01-31  | One-line `ajv` devDependency update |
+| [#80](https://github.com/Ramyromel/chains/pull/80) | Yes    | 2026-03-08  | One-line `ajv` devDependency update |
 
 All three change only the `ajv` devDependency from `^8.11.0` to `^8.17.1`; none changes chain JSON, RPC endpoints, icons, or chain validation logic. PR #73 predates the snapshot; PR #80 postdates it.
 

@@ -83,15 +83,15 @@ This particular parent commit is a container-base-image maintenance change. It i
 
 ## 5. Current disposition
 
-| Item | Proven role | Recovery disposition |
-|---|---|---|
-| `@metamask/foundryup` | Installs configured Anvil binary for local development | Keep as a tooling dependency pending exact source/binary provenance check |
-| `@viem/anvil` | TypeScript wrapper around Anvil | Tooling dependency; not the binary |
-| `Ramyromel/foundry` | Fork with coordinated snapshot marker | No direct Extension dependency proven |
-| `eth-chainlist` | Transitive runtime metadata source used by `@metamask/client-utils`; .795 has an unresolved high-risk scanner finding | Preserve required API behavior, but do not install pinned .795 until npm artifact review; no removal/update made |
-| `Ramyromel/chains` | Chain registry fork | No direct consumption by the current safe-chain picker proven |
-| `Ramyromel/wagmi#23` | Merged docs-only contribution | Historical contribution, not an Extension code port |
-| `Ramyromel/bsc` snapshot parent | Alpine image security maintenance | Not an Extension runtime integration |
+| Item                            | Proven role                                                                                                           | Recovery disposition                                                                                             |
+| ------------------------------- | --------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `@metamask/foundryup`           | Installs configured Anvil binary for local development                                                                | Keep as a tooling dependency pending exact source/binary provenance check                                        |
+| `@viem/anvil`                   | TypeScript wrapper around Anvil                                                                                       | Tooling dependency; not the binary                                                                               |
+| `Ramyromel/foundry`             | Fork with coordinated snapshot marker                                                                                 | No direct Extension dependency proven                                                                            |
+| `eth-chainlist`                 | Transitive runtime metadata source used by `@metamask/client-utils`; .795 has an unresolved high-risk scanner finding | Preserve required API behavior, but do not install pinned .795 until npm artifact review; no removal/update made |
+| `Ramyromel/chains`              | Chain registry fork                                                                                                   | No direct consumption by the current safe-chain picker proven                                                    |
+| `Ramyromel/wagmi#23`            | Merged docs-only contribution                                                                                         | Historical contribution, not an Extension code port                                                              |
+| `Ramyromel/bsc` snapshot parent | Alpine image security maintenance                                                                                     | Not an Extension runtime integration                                                                             |
 
 ## 6. Next evidence tasks
 
