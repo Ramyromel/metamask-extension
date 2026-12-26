@@ -40,6 +40,10 @@ permissions:
 jobs:
   get-requirements:
     name: Get workflow and job requirements
+    # Fork only: skip the hourly overnight cron (it fails on forks lacking
+    # MetaMask's secrets/runners and only burns Actions minutes). Push and
+    # pull_request runs are unaffected; dependent jobs skip when this is skipped.
+    if: ${{ github.event_name != 'schedule' || github.repository == 'MetaMask/metamask-extension' }}
     permissions:
       contents: read
       statuses: write # Posts build-source-hash and builds-from-run.
