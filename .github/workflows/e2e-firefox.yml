@@ -75,6 +75,8 @@ jobs:
       build-artifact: build-test-mv2-webpack
       build-command: build:test:mv2
       playwright-browsers: firefox
+      # Playwright 1.59.1 cannot install browsers on the Ubuntu 26.04 runner image.
+      runner: ubuntu-24.04
       test-command: test:e2e:playwright:firefox
       e2e-debug: true
       builds-from-run: ${{ inputs.builds-from-run }}
