@@ -113,6 +113,8 @@ jobs:
       build-artifact: build-test-webpack
       build-command: build:test
       playwright-browsers: chromium
+      # Playwright 1.59.1 cannot install browsers on the Ubuntu 26.04 runner image.
+      runner: ubuntu-24.04
       test-command: test:e2e:playwright:chrome
       e2e-debug: true
       builds-from-run: ${{ inputs.builds-from-run }}
