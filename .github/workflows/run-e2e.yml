@@ -39,6 +39,10 @@ on:
         type: number
         default: 40
         description: The timeout in minutes for the test command
+      runner:
+        type: string
+        default: ubuntu-latest
+        description: The GitHub Actions runner image for this E2E job
       matrix-index:
         type: number
         default: 0
@@ -60,7 +64,7 @@ on:
 jobs:
   run-e2e:
     name: ${{ inputs.test-suite-name }}${{ inputs.matrix-total > 1 && format(' ({0})', inputs.matrix-index) || '' }}
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.runner }}
     timeout-minutes: 40
     env:
       SELENIUM_HEADLESS: true

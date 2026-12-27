@@ -135,7 +135,8 @@ jobs:
     name: chrome-webpack-pageLoadBenchmark
     # We decide whether to block the PR in the `quality-gate` step
     continue-on-error: true
-    runs-on: ubuntu-latest
+    # Playwright 1.59.1 cannot install browsers on the Ubuntu 26.04 runner image.
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     environment: ${{ github.ref_name == 'main' && 'default-branch' || null }}
     env:
